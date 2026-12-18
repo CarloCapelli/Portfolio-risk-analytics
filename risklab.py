@@ -3,28 +3,25 @@ import pandas as pd
 
 def calcola_rendimenti(prezzi):
     '''
-  Calculates percentage returns expressed as a decimal fraction from a series, dataframe, or array-like of prices.
-
-  Parameters:
-  ----------
-  prezzi : pd.Series or pd.DataFrame or array-like
-      The historical prices of the assets.
-
-  Returns:
-  -------
-  pd.Series or pd.DataFrame
-      The percentage returns calculated as fractional change, with null rows dropped.
-  '''
-  if isinstance(prezzi, (pd.Series, pd.DataFrame)):
-    if prezzi.empty:
-      raise ValueError("Input non valido")
-    return prezzi.pct_change(fill_method=None).dropna()
-
-  prezzi_arr = np.asarray(prezzi, dtype=float)
-  if prezzi_arr.size == 0:
-    raise ValueError("Input non valido")
-  df_prezzi = pd.Series(prezzi_arr)
-  return df_prezzi.pct_change(fill_method=None).dropna()
+    Calculates percentage returns expressed as a decimal fraction from a series, dataframe, or array-like of prices.
+    Parameters:
+    ----------
+    prezzi : pd.Series or pd.DataFrame or array-like
+    The historical prices of the assets.
+    Returns:
+    -------
+    pd.Series or pd.DataFrame
+    The percentage returns calculated as fractional change, with null rows dropped.
+    '''
+    if isinstance(prezzi, (pd.Series, pd.DataFrame)):
+        if prezzi.empty:
+            raise ValueError("Input non valido")
+        return prezzi.pct_change(fill_method=None).dropna()
+    prezzi_arr = np.asarray(prezzi, dtype=float)
+    if prezzi_arr.size == 0:
+        raise ValueError("Input non valido")
+    df_prezzi = pd.Series(prezzi_arr)
+    return df_prezzi.pct_change(fill_method=None).dropna()
 
 
 
