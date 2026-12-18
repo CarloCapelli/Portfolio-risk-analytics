@@ -2,18 +2,18 @@ import numpy as np
 import pandas as pd
 
 def calcola_rendimenti(prezzi):
-  '''
-  Calcola i rendimenti percentuali espressi come frazione decimale a partire da una serie o dataframe di prezzi.
+    '''
+  Calculates percentage returns expressed as a decimal fraction from a series, dataframe, or array-like of prices.
 
-  Parametri:
+  Parameters:
   ----------
-  prezzi : pd.Series o pd.DataFrame o array-like
-      I prezzi storici degli asset.
+  prezzi : pd.Series or pd.DataFrame or array-like
+      The historical prices of the assets.
 
-  Ritorna:
+  Returns:
   -------
-  pd.Series o pd.DataFrame
-      I rendimenti percentuali calcolati come variazione frazionaria, senza righe nulle.
+  pd.Series or pd.DataFrame
+      The percentage returns calculated as fractional change, with null rows dropped.
   '''
   if isinstance(prezzi, (pd.Series, pd.DataFrame)):
     if prezzi.empty:
@@ -30,17 +30,17 @@ def calcola_rendimenti(prezzi):
 
 def max_drawdown(rend):
   '''
-  Calcola il massimo drawdown storico basato sui rendimenti frazionari cumulati.
+  Calculates the historical maximum drawdown based on cumulative fractional returns.
 
-  Parametri:
+  Parameters:
   ----------
-  rend : pd.DataFrame o pd.Series
-      I rendimenti frazionari storici.
+  rend : pd.DataFrame or pd.Series
+      The historical fractional returns.
 
-  Ritorna:
+  Returns:
   -------
-  float o pd.Series
-      Il valore del massimo drawdown (valore negativo o zero).
+  float or pd.Series
+      The maximum drawdown value (negative value or zero).
   '''
   if not isinstance(rend, (pd.DataFrame, pd.Series)):
     raise ValueError("Input non valido")
@@ -51,39 +51,39 @@ def max_drawdown(rend):
 
 def var_storico(rend, livello=0.95):
   '''
-  Calcola il Value at Risk (VaR) storico a un determinato livello di confidenza.
+  Calculates the historical Value at Risk (VaR) at a specified confidence level.
 
-  Parametri:
+  Parameters:
   ----------
   rend : pd.Series
-      La serie storica dei rendimenti frazionari.
-  livello : float, opzionale
-      Il livello di confidenza (default: 0.95 per il 95%).
+      The historical series of fractional returns.
+  livello : float, optional
+      The confidence level (default: 0.95 for 95% confidence).
 
-  Ritorna:
+  Returns:
   -------
   float
-      La perdita massima attesa espressa come valore positivo (rendimento negativo invertito di segno).
+      The maximum expected loss expressed as a positive value (the negative return inverted in sign).
   '''
   perdita=-rend.quantile(1-livello)
   return perdita
 
 def statistiche_annue(rend, pesi):
   '''
-  Calcola il rendimento annuo, la volatilità annua, il rapporto rendimento/volatilità,
-  il massimo drawdown e il Value at Risk al 95% del portafoglio.
+  Calculates the annualized return, annualized volatility, return/volatility ratio (Sharpe-like ratio),
+  maximum drawdown, and 95% historical Value at Risk for the portfolio.
 
-  Parametri:
+  Parameters:
   ----------
   rend : pd.DataFrame
-      DataFrame contenente i rendimenti frazionari storici degli asset.
+      DataFrame containing historical fractional returns of the assets.
   pesi : array-like
-      Pesi dei singoli asset nel portafoglio. La somma deve essere pari a 1.
+      Weights of individual assets in the portfolio. The sum must be equal to 1.
 
-  Ritorna:
+  Returns:
   -------
-  Dizionario
-      Dict contenente le metriche aggregate di portafoglio (mdd, var95, rend_annuo, vol_annua, rapporto).
+  dict
+      A dictionary containing the aggregated portfolio metrics (mdd, var95, rend_annuo, vol_annua, rapporto).
   '''
   if not isinstance(rend, pd.DataFrame):
     raise ValueError("Input non valido")
@@ -115,20 +115,19 @@ def statistiche_annue(rend, pesi):
 
 def carica_prezzi(file_per_asset, colonna="Close"):
   '''
-  Carica i prezzi storici da file CSV per diversi asset.
+  Loads historical prices from CSV files for multiple assets.
 
-  Parametri:
+  Parameters:
   ----------
   file_per_asset : dict
-      Dizionario che mappa il nome dell'asset al percorso del rispettivo file CSV.
-  colonna : str, opzionale
-      Il nome della colonna del CSV da utilizzare per i prezzi (default: "Close").
+      Dictionary mapping asset names to their respective CSV file paths.
+  colonna : str, optional
+      The CSV column name to use for prices (default: "Close").
 
-
-  Ritorna:
+  Returns:
   -------
   pd.DataFrame
-      Un DataFrame contenente i prezzi storici di ciascun asset con le date come indice ordinato.
+      A DataFrame containing historical prices of each asset with dates sorted in ascending order as the index.
   '''
   if not isinstance(file_per_asset, dict) or not file_per_asset:
     raise ValueError("Input non valido")
@@ -142,17 +141,17 @@ def carica_prezzi(file_per_asset, colonna="Close"):
 
 def correlazioni(rend):
   '''
-  Calcola la matrice di correlazione lineare di Pearson tra i rendimenti degli asset.
+  Calculates the Pearson linear correlation matrix between asset returns.
 
-  Parametri:
+  Parameters:
   ----------
   rend : pd.DataFrame
-      DataFrame contenente i rendimenti storici degli asset.
+      DataFrame containing historical returns of the assets.
 
-  Ritorna:
+  Returns:
   -------
   pd.DataFrame
-      Matrice quadrata simmetrica contenente i coefficienti di correlazione tra gli asset.
+      A symmetric square matrix containing correlation coefficients between the assets.
   '''
   if not isinstance(rend, pd.DataFrame):
     raise ValueError("Input non valido")
